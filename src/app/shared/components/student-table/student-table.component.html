@@ -1,4 +1,5 @@
-<table class="table table-bordered" *ngIf="getStdsInfo.length > 0; else nostd">
+<mat-card>
+    <table class="table table-bordered" *ngIf="getStdsInfo.length > 0; else nostd">
     <thead>
         <tr>
             <th>Sr No</th>
@@ -37,6 +38,9 @@
         </tr>
     </tbody>
 </table>
+
+</mat-card>
+
 <ng-template #nostd>
     <p class="alert alert-info">
         No Students !!!

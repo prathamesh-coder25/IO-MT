@@ -1,4 +1,5 @@
-<ul class="list-group" *ngIf="getTodos.length > 0 ; else notodos">
+<mat-card>
+    <ul class="list-group" *ngIf="getTodos.length > 0 ; else notodos">
     <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let todo of getTodos; trackBy: trackByFun">
         <strong>{{todo.todoItem}}</strong>
         <div>
@@ -19,3 +20,4 @@
         No Todos !!!
     </p>
 </ng-template>
+</mat-card>
