@@ -36,7 +36,6 @@ export class TodoFormComponent implements OnInit, OnChanges {
   isInEditMode: boolean = false
 
   onTodoAdd() {
-
     let todoVal = this.todoItem.nativeElement.value;
     let isCompletedVal = this.isCompleted.nativeElement.value;
     if (todoVal.length > 0 && isCompletedVal.length > 0) {
@@ -54,10 +53,14 @@ export class TodoFormComponent implements OnInit, OnChanges {
   }
 
   onTodoUpdate(){
+    let todoVal = this.todoItem.nativeElement.value;
+    let isCompletedVal = this.isCompleted.nativeElement.value;
+    if (todoVal.length > 0 && isCompletedVal.length > 0) {
     let UPDATED_OBJ : Itodos = {
       todoItem : this.todoItem.nativeElement.value,
       isCompleted : this.isCompleted.nativeElement.value,
       todoId : this.getEditObj.todoId
+    
     }
 
     this.emitUpdatedTodo.emit(UPDATED_OBJ)
@@ -66,5 +69,5 @@ export class TodoFormComponent implements OnInit, OnChanges {
     this.isInEditMode = false
   }
 }
-
+}
  

@@ -65,22 +65,35 @@ export class StudentFormComponent implements OnInit, OnChanges {
   }
 
   onUpdate() {
-    let UpdateStd: Istd = {
-      fname: this.fname.nativeElement.value,
-      lname: this.lname.nativeElement.value,
-      email: this.email.nativeElement.value,
-      contact: this.contact.nativeElement.value,
-      isActive: this.isActive.nativeElement.value,
-      stdId: this.editStd.stdId
-    }
+
+  let fnameVal = this.fname.nativeElement.value;
+  let lnameVal = this.lname.nativeElement.value;
+  let emailVal = this.email.nativeElement.value;
+  let contactVal = this.contact.nativeElement.value;
+
+  let UpdateStd: Istd = {
+    fname: fnameVal,
+    lname: lnameVal,
+    email: emailVal,
+    contact: contactVal,
+    isActive: this.isActive.nativeElement.value === 'true' ? true : false,
+    stdId: this.editStd.stdId
+  }
+
+  if(fnameVal.length > 0 &&
+     lnameVal.length > 0 &&
+     emailVal.length > 0 &&
+     contactVal.length > 0){
+
     this.emitUpdateStd.emit(UpdateStd)
+
     this.fname.nativeElement.value = ''
     this.lname.nativeElement.value = ''
     this.email.nativeElement.value = ''
     this.contact.nativeElement.value = ''
     this.isActive.nativeElement.value = true
+
     this.isInEditMode = false
-
   }
-
+  }
 }
